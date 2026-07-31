@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7c7a9" />
+  <title>Peach Day</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-decor decor-one">✿</div>
+  <div class="background-decor decor-two">❀</div>
+  <div class="background-decor decor-three">🌿</div>
+
+  <main class="app-shell">
+    <section id="onboarding" class="screen hidden">
+      <div class="hero-card onboarding-card">
+        <div class="sun">☀️</div>
+        <p class="eyebrow">Первичная настройка</p>
+        <h1>Доброе утро!</h1>
+        <p class="subtitle">Настроим рабочий день так, чтобы всё было спокойно и понятно.</p>
+
+        <form id="settingsForm" class="form-grid">
+          <label>
+            <span>Укажите имя</span>
+            <input id="nameInput" type="text" maxlength="40" placeholder="Например, Диана" />
+          </label>
+
+          <fieldset>
+            <legend>Укажите промежуток рабочего дня</legend>
+            <div class="time-row">
+              <label>
+                <span>Начало</span>
+                <input id="workStartInput" type="time" value="09:00" required />
+              </label>
+              <label>
+                <span>Конец</span>
+                <input id="workEndInput" type="time" value="18:00" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Укажите рабочие дни</legend>
+            <div class="weekday-grid" id="weekdayGrid"></div>
+          </fieldset>
+
+          <button class="primary-button" type="submit">Сохранить и начать</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard" class="screen hidden">
+      <header class="topbar">
+        <div>
+          <p id="todayLabel" class="eyebrow"></p>
+          <h1 id="greeting">Доброе утро! ☀️</h1>
+          <p id="dailyWish" class="subtitle"></p>
+        </div>
+        <button id="openSettingsButton" class="icon-button" aria-label="Открыть настройки">⚙️</button>
+      </header>
+
+      <section class="status-card">
+        <div>
+          <p class="eyebrow">Рабочий день</p>
+          <h2 id="workStatusTitle">Сегодня работаем спокойно</h2>
+          <p id="workStatusText" class="muted"></p>
+        </div>
+        <div class="progress-ring-wrap">
+          <div id="workProgressRing" class="progress-ring"><span id="workProgressValue">0%</span></div>
+        </div>
+      </section>
+
+      <section id="dayOffCard" class="soft-card hidden">
+        <h2>Сегодня выходной 🌿</h2>
+        <p class="muted">Рабочие напоминания выключены. Задачи всё равно можно посмотреть или добавить вручную.</p>
+      </section>
+
+      <section id="lunchCard" class="soft-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Забота о себе</p>
+            <h2>Будет ли сегодня обед?</h2>
+          </div>
+          <span class="section-icon">🍽️</span>
+        </div>
+
+        <div id="lunchQuestion" class="button-row">
+          <button id="lunchYesButton" class="secondary-button">Да</button>
+          <button id="lunchNoButton" class="ghost-button">Нет</button>
+        </div>
+
+        <div id="lunchForm" class="hidden">
+          <label class="full-width-label">
+            <span>Укажите планируемый промежуток обеда</span>
+            <div class="time-row compact">
+              <input id="lunchStartInput" type="time" />
+              <input id="lunchEndInput" type="time" />
+            </div>
+          </label>
+          <div class="button-row">
+            <button id="saveLunchButton" class="secondary-button">Сохранить</button>
+            <button id="cancelLunchButton" class="ghost-button">Отмена</button>
+          </div>
+        </div>
+
+        <div id="lunchSummary" class="hidden info-strip"></div>
+      </section>
+
+      <section class="soft-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Фокус дня</p>
+            <h2>Какая одна задача сегодня самая важная?</h2>
+          </div>
+          <span class="section-icon">🌼</span>
+        </div>
+        <form id="focusForm" class="inline-form">
+          <input id="focusInput" type="text" placeholder="Например, закончить проверку релиза" maxlength="140" />
+          <button class="secondary-button" type="submit">Сохранить</button>
+        </form>
+        <div id="focusDisplay" class="focus-display hidden"></div>
+      </section>
+
+      <section class="soft-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Дела</p>
+            <h2>Задачи на сегодня</h2>
+          </div>
+          <span class="section-icon">📝</span>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input id="taskTitleInput" type="text" placeholder="Добавить задачу" maxlength="160" required />
+          <input id="taskTimeInput" type="time" />
+          <select id="taskPriorityInput" aria-label="Приоритет">
+            <option value="normal">Обычная</option>
+            <option value="high">Важная</option>
+            <option value="low">Можно позже</option>
+          </select>
+          <button class="primary-button" type="submit">Добавить</button>
+        </form>
+
+        <div id="taskProgress" class="task-progress"></div>
+        <div id="taskList" class="task-list"></div>
+        <p id="emptyTasks" class="empty-state">Пока задач нет. Начни с одной небольшой.</p>
+      </section>
+
+      <section id="endOfDayCard" class="soft-card hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Завершение дня</p>
+            <h2>Как прошло сегодня?</h2>
+          </div>
+          <span class="section-icon">🌙</span>
+        </div>
+        <p id="daySummary" class="muted"></p>
+        <div id="moodButtons" class="mood-row"></div>
+        <textarea id="moodNote" rows="3" placeholder="Что сегодня было самым важным? Необязательно"></textarea>
+        <button id="saveMoodButton" class="secondary-button">Сохранить итог дня</button>
+      </section>
+
+      <section class="soft-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Напоминания</p>
+            <h2>Сегодня</h2>
+          </div>
+          <span class="section-icon">🔔</span>
+        </div>
+        <div id="reminderList" class="reminder-list"></div>
+        <button id="notificationButton" class="ghost-button">Разрешить уведомления</button>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Настройки</p>
+          <h2>Рабочий график</h2>
+        </div>
+        <button class="icon-button" value="cancel" aria-label="Закрыть">✕</button>
+      </div>
+
+      <label>
+        <span>Укажите имя</span>
+        <input id="settingsNameInput" type="text" maxlength="40" />
+      </label>
+      <fieldset>
+        <legend>Укажите промежуток рабочего дня</legend>
+        <div class="time-row">
+          <input id="settingsStartInput" type="time" required />
+          <input id="settingsEndInput" type="time" required />
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Укажите рабочие дни</legend>
+        <div class="weekday-grid" id="settingsWeekdayGrid"></div>
+      </fieldset>
+      <div class="button-row">
+        <button id="saveSettingsButton" class="primary-button" value="default">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
